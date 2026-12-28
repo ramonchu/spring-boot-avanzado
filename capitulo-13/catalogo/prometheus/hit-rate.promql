@@ -1,0 +1,6 @@
+# Apartado 13.8.1: Midiendo la efectividad de la caché
+
+# Hit rate de la caché de productos
+sum(rate(cache_gets_total{name="products",result="hit"}[5m]))
+/
+sum(rate(cache_gets_total{name="products"}[5m]))

@@ -1,0 +1,17 @@
+# Apartado 2.2.1: Activación y composición de perfiles
+# Apartado 2.4.2: Validación de propiedades
+
+# application.yml
+spring:
+  profiles:
+    active: dev
+    group:
+      prod: seguridad, metricas
+      dev: dev-tools, h2
+
+# application.yml
+app:
+  notificacion:
+    smtp-host: correo.empresa.com
+    smtp-port: 465
+    ssl: true

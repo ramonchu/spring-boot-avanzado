@@ -1,0 +1,25 @@
+# Apartado 20.6.1: ArgoCD: despliegue continuo declarativo
+
+# Aplicación de ArgoCD que sincroniza
+# los manifiestos de pedidos-service
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pedidos-service
+  namespace: argocd
+spec:
+  project: produccion
+  source:
+    repoURL: "https://github.com/mi-org/\
+      infra-repo"
+    targetRevision: main
+    path: servicios/pedidos-service
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: produccion
+  syncPolicy:
+    automated:
+      prune: true      # Elimina recursos
+      selfHeal: true   # Corrige desviaciones
+    syncOptions:
+      - CreateNamespace=true

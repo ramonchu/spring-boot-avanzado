@@ -1,0 +1,5 @@
+# Añadido: el perfil que activa com.ejemplo.personalizacion.Application
+spring:
+  datasource:
+    url: jdbc:h2:mem:produccion
+    username: sa

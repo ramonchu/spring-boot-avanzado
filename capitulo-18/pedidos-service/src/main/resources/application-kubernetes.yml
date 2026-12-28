@@ -1,0 +1,12 @@
+# Apartado 18.3.3: Alternativas: Consul y Kubernetes DNS
+
+# Con Kubernetes DNS no se necesita Eureka:
+# el nombre inventario-service resuelve a la
+# IP estable del Service, que reparte el
+# tráfico entre los pods
+spring:
+  application:
+    name: pedidos-service
+  cloud:
+    discovery:
+      enabled: false

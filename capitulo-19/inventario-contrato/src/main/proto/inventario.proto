@@ -1,0 +1,53 @@
+// Apartado 19.4.1: Definición de servicios con Protocol Buffers
+
+// inventario.proto
+syntax = "proto3";
+package com.empresa.inventario;
+
+option java_package =
+    "com.empresa.inventario.grpc";
+option java_multiple_files = true;
+
+service InventarioService {
+  rpc ConsultarStock(StockRequest)
+      returns (StockResponse);
+  rpc ReservarStock(ReservaRequest)
+      returns (ReservaResponse);
+  rpc ListarProductos(FiltroRequest)
+      returns (stream ProductoResponse);
+}
+
+message StockRequest {
+  int64 producto_id = 1;
+}
+
+message StockResponse {
+  int64 producto_id = 1;
+  int32 disponible = 2;
+  int32 reservado = 3;
+}
+
+message ReservaRequest {
+  int64 pedido_id = 1;
+  repeated LineaReserva lineas = 2;
+}
+
+message LineaReserva {
+  int64 producto_id = 1;
+  int32 cantidad = 2;
+}
+
+message ReservaResponse {
+  string reserva_id = 1;
+  bool exitosa = 2;
+  string motivo_fallo = 3;
+}
+
+message FiltroRequest {
+  string categoria = 1;
+}
+
+message ProductoResponse {
+  int64 producto_id = 1;
+  string nombre = 2;
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.ejemplo</groupId>
+    <artifactId>spring-boot-avanzado</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>capitulo-10</artifactId>
+
+  <properties>
+    <start-class>com.ejemplo.Application</start-class>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-websocket</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <!-- Apartado 10.7.1: compila el frontend dentro del build de Maven -->
+      <plugin>
+        <groupId>com.github.eirslett</groupId>
+        <artifactId>
+          frontend-maven-plugin</artifactId>
+        <version>1.15.1</version>
+        <configuration>
+          <workingDirectory>
+            frontend</workingDirectory>
+          <nodeVersion>v24.24.0</nodeVersion>
+        </configuration>
+        <executions>
+          <execution><id>install-node</id>
+            <goals><goal>
+             install-node-and-npm
+            </goal></goals></execution>
+          <execution><id>npm-ci</id>
+            <goals><goal>npm</goal></goals>
+            <configuration><arguments>
+             ci
+            </arguments></configuration>
+          </execution>
+          <execution><id>npm-build</id>
+            <goals><goal>npm</goal></goals>
+            <configuration><arguments>
+             run build
+            </arguments></configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

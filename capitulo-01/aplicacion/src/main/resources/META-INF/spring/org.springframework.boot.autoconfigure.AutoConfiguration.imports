@@ -1,0 +1,5 @@
+# META-INF/spring/
+# org.springframework.boot.autoconfigure
+#   .AutoConfiguration.imports
+com.ejemplo.MiDataSourceAutoConfiguration
+com.ejemplo.MiCacheAutoConfiguration

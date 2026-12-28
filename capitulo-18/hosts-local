@@ -1,0 +1,2 @@
+# Los nombres de application.yml, para probar en un solo equipo (ver el README)
+127.0.0.1 localhost eureka config-server

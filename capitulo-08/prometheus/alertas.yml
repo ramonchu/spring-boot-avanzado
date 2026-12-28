@@ -1,0 +1,34 @@
+# Apartado 8.6.2: Alertas efectivas: qué alertar y qué no
+
+# ejemplo de regla de alerta en Prometheus
+groups:
+  - name: spring-app
+    rules:
+      - alert: AltaTasaDeError
+        expr: |
+          sum by (uri) (
+            rate(http_server_requests_seconds_count
+              {status=~"5.."}[5m]))
+          /
+          sum by (uri) (
+            rate(http_server_requests_seconds_count[5m]))
+          > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Tasa de error superior al 1%"
+          description: >
+            El endpoint {{ $labels.uri }} tiene una
+            tasa de error del {{ $value | humanizePercentage }}
+
+      - alert: LatenciaAltaP99
+        expr: |
+          histogram_quantile(0.99, sum by (le) (
+            rate(http_server_requests_seconds_bucket[5m])))
+          > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia p99 superior a 500ms"

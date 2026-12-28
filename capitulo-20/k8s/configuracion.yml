@@ -1,0 +1,18 @@
+# Apartado 20.4.3: ConfigMaps, Secrets y health probes
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pedidos-config
+data:
+  SPRING_PROFILES_ACTIVE: produccion
+  PEDIDOS_MAX_LINEAS: "100"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pedidos-secrets
+type: Opaque
+stringData:
+  DB_PASSWORD: "s3cret-prod"
+  JWT_SECRET: "jwt-signing-key"

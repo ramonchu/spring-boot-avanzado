@@ -1,0 +1,7 @@
+# Añadido: con el perfil native lee la carpeta config-repo de este capítulo, sin Git
+spring:
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: ${CONFIG_REPO:file:../config-repo}/{application}

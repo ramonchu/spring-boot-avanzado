@@ -1,0 +1,33 @@
+# Apartado 19.9: Service Mesh como capa de comunicación
+
+# Istio VirtualService: circuit breaker
+# y timeout sin modificar el código
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: inventario
+spec:
+  hosts:
+    - inventario-service
+  http:
+    - timeout: 2s
+      retries:
+        attempts: 3
+        perTryTimeout: 500ms
+        retryOn: "5xx,reset,connect-failure,\
+          retriable-4xx"
+      route:
+        - destination:
+            host: inventario-service
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: inventario
+spec:
+  host: inventario-service
+  trafficPolicy:
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 30s
+      baseEjectionTime: 30s

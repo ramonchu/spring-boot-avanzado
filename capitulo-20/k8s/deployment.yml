@@ -1,0 +1,54 @@
+# Apartado 20.4.1: Manifiestos para microservicios Spring
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-service
+  labels:
+    app: pedidos-service
+    version: "1.0.0"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pedidos-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: pedidos-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: >-
+          /actuator/prometheus
+    spec:
+      containers:
+        - name: pedidos-service
+          image: >-
+            mi-empresa/pedidos-service:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pedidos-service
+spec:
+  selector:
+    app: pedidos-service
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

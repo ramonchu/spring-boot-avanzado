@@ -1,0 +1,23 @@
+# Apartado 20.4.2: Dimensionamiento de pods: requests, limits y el HPA
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-service
+spec:
+  template:
+    spec:
+      containers:
+        - name: pedidos-service
+          # --- Del libro, 20.4.2
+          # Dimensionamiento para una aplicación
+          # Spring Boot con carga moderada
+          resources:
+            requests:
+              memory: "512Mi"    # Lo que necesita
+              cpu: "250m"        # 0.25 cores en reposo
+            limits:
+              memory: "768Mi"    # Margen para picos
+              cpu: "1000m"       # 1 core en pico
+          # --- Fin

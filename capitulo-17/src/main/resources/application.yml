@@ -1,0 +1,10 @@
+# Añadido: el Event Store usa jsonb, así que hace falta PostgreSQL
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pedidos
+    username: ${DB_USER:pedidos}
+    password: ${DB_PASSWORD:pedidos}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false

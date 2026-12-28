@@ -1,0 +1,24 @@
+# Apartado 19.8: El patrón Strangler Fig para migrar de monolito a microservicios
+# Configuración para el gateway del capítulo 18; no pertenece a ningún módulo.
+
+# Configuración del gateway durante
+# la migración: tráfico de inventario
+# va al nuevo microservicio,
+# el resto sigue al monolito
+spring:
+  cloud:
+    gateway:
+      routes:
+        # Nuevo microservicio migrado
+        - id: inventario-nuevo
+          uri: lb://inventario-service
+          predicates:
+            - Path=/api/inventario/**
+          order: 1
+
+        # Monolito: todo lo demás
+        - id: monolito-legacy
+          uri: http://monolito:8080
+          predicates:
+            - Path=/**
+          order: 100

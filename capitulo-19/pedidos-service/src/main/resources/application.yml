@@ -1,0 +1,48 @@
+# Apartado 19.4.2: Integración con Spring Boot
+# Apartado 19.5.1: Bindings y binders
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 19.4.2
+grpc:
+  client:
+    inventario-service:
+      address: static://inventario-service:9090
+      negotiation-type: plaintext
+# --- Fin
+---
+# --- Del libro, 19.5.1
+spring:
+  cloud:
+    function:
+      definition: >-
+        pedidoConfirmado;stockReservado
+    stream:
+      bindings:
+        pedidoConfirmado-out-0:
+          destination: pedidos.confirmados
+          content-type: application/json
+        stockReservado-in-0:
+          destination: inventario.reservas
+          group: pedidos-service
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: kafka:9092
+        bindings:
+          pedidoConfirmado-out-0:
+            producer:
+              configuration:
+                acks: all
+                retries: 3
+# --- Fin
+---
+# El starter de gRPC trae también el servidor, que aquí no hace falta
+grpc:
+  server:
+    port: -1
+spring:
+  application:
+    name: pedidos-service
+  jpa:
+    defer-datasource-initialization: true
+    open-in-view: false

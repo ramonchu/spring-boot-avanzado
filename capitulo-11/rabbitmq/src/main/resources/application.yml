@@ -1,0 +1,13 @@
+# Apartado 11.3.1: Configuración de Spring AMQP
+
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3

@@ -1,0 +1,14 @@
+<!-- Apartado 8.4.4: Correlación entre trazas y logs
+     Añadido: lo que queda fuera de las marcas «Del libro»
+     Alternativa a logback-spring.xml con el patrón que incluye la traza. Se usa con la propiedad logging.config=classpath:logback-traza.xml -->
+<configuration>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <!-- logback-spring.xml: incluir traceId en el patrón -->
+      <pattern>%d{ISO8601} %-5level [%X{traceId},%X{spanId}] %logger - %msg%n</pattern>
+    </encoder>
+  </appender>
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

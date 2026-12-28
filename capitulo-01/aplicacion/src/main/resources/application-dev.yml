@@ -1,0 +1,5 @@
+# Añadido: con el perfil dev, H2 en memoria en lugar de PostgreSQL
+spring:
+  datasource:
+    url: jdbc:h2:mem:mydb
+    username: sa

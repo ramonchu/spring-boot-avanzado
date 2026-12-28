@@ -1,0 +1,7 @@
+# Apartado 12.2.3: Tasa fija y retraso fijo
+
+spring:
+  task:
+    scheduling:
+      pool:
+        size: 4

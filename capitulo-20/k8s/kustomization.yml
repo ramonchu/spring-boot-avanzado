@@ -1,0 +1,10 @@
+# Añadido: reúne los manifiestos del capítulo. Para verlos juntos: kubectl kustomize capitulo-20/k8s
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yml
+  - hpa.yml
+  - configuracion.yml
+patches:
+  - path: parche-probes.yml
+  - path: parche-recursos.yml

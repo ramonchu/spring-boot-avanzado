@@ -1,0 +1,59 @@
+# Apartado 13.3.2: Caffeine como caché local
+# Apartado 13.6.1: Configuración de HikariCP
+# Apartado 13.7.1: Compresión y cabeceras de caché
+# Apartado 13.8.1: Midiendo la efectividad de la caché
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 13.3.2
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: >-
+        maximumSize=500,
+        expireAfterWrite=10m,
+        recordStats
+    cache-names: products,categories
+# --- Fin
+---
+# --- Del libro, 13.6.1
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+# --- Fin
+---
+# --- Del libro, 13.7.1
+server:
+  compression:
+    enabled: true
+    mime-types: application/json,text/html
+    min-response-size: 1024
+# --- Fin
+---
+# --- Del libro, 13.8.1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+# --- Fin
+---
+# Redis y Kafka solo los usan las variantes de com.ejemplo.redis, jitter y kafka
+spring:
+  data:
+    redis:
+      repositories:
+        enabled: false
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.generate_statistics: true
+management:
+  health:
+    redis:
+      enabled: false

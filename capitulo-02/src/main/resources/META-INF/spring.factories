@@ -1,0 +1,2 @@
+# Añadido: sin este registro, Spring Boot no ejecuta el EnvironmentPostProcessor
+org.springframework.boot.env.EnvironmentPostProcessor=com.ejemplo.VaultPropertyLoader

@@ -1,0 +1,49 @@
+# Apartado 18.5.1: Rutas, filtros y predicados
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 18.5.1
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: pedidos
+          uri: lb://pedidos-service
+          predicates:
+            - Path=/api/pedidos/**
+          filters:
+            - StripPrefix=0
+            - name: CircuitBreaker
+              args:
+                name: pedidosCB
+                fallbackUri: >-
+                  forward:/fallback/pedidos
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter:
+                  replenishRate: 100
+                  burstCapacity: 200
+
+        - id: inventario
+          uri: lb://inventario-service
+          predicates:
+            - Path=/api/inventario/**
+            - Header=X-Internal, true
+          filters:
+            - "AddRequestHeader=\
+                X-Gateway-Source, gateway"
+# --- Fin
+---
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${JWKS_URI:http://localhost:9000/oauth2/jwks}
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka:8761/eureka/

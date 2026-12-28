@@ -1,0 +1,65 @@
+# Apartado 8.2.1: Endpoints de salud y métricas
+# Apartado 8.2.3: Los endpoints más útiles de Actuator
+# Apartado 8.3.2: Registros de métricas y backends (Prometheus, Datadog)
+# Apartado 8.4.1: Micrometer Tracing y Brave/OpenTelemetry
+# Apartado 8.4.2: El muestreo de trazas: por qué no siempre al 100%
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 8.2.1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+# --- Fin
+---
+# --- Del libro, 8.2.3
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,
+                 env,beans,conditions,mappings,
+                 loggers,threaddump
+  endpoint:
+    env:
+      show-values: when-authorized
+# --- Fin
+---
+# --- Del libro, 8.3.2
+management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        orders.processing: true
+      percentiles:
+        http.server.requests: 0.5, 0.95, 0.99
+      slo:  # Service Level Objectives
+        http.server.requests: 100ms, 200ms, 500ms
+# --- Fin
+---
+# --- Del libro, 8.4.1
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
+# --- Fin
+---
+# En producción, con muestreo
+spring:
+  config:
+    activate:
+      on-profile: prod
+# --- Del libro, 8.4.2
+management:
+  tracing:
+    sampling:
+      probability: 0.05  # 5% de las peticiones
+# --- Fin

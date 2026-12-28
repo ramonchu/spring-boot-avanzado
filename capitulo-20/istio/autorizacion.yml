@@ -1,0 +1,21 @@
+# Apartado 20.8.1: mTLS: cifrado y autenticación mutua
+
+# Política de autorización: solo
+# pedidos-service puede llamar
+# a inventario-service
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: inventario-authz
+  namespace: produccion
+spec:
+  selector:
+    matchLabels:
+      app: inventario-service
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/produccion/\
+                sa/pedidos-service"

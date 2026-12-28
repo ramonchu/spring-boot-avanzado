@@ -1,0 +1,17 @@
+# Apartado 18.4.2: Servidor de configuración
+
+# config-repo/pedidos-service/
+#   pedidos-service-produccion.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://prod-db/pedidos
+    username: pedidos_app
+    # Contraseñas cifradas con
+    # Spring Cloud Config encryption
+    password: '{cipher}AQBzK9...'
+  jpa:
+    show-sql: false
+
+pedidos:
+  max-lineas: 100
+  timeout-confirmacion: PT10M

@@ -1,0 +1,4 @@
+# Añadido: los valores sin perfil
+pedidos:
+  max-lineas: 50
+  timeout-confirmacion: PT5M

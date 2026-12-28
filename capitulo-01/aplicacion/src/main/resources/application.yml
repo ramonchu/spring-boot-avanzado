@@ -1,0 +1,32 @@
+# Apartado 1.7.1: Configuración por defecto
+# Apartado 1.6.2: Crear un starter propio
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 1.7.1
+# application.yml
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: mi-aplicacion
+  datasource:
+    url: jdbc:postgresql://localhost/mydb
+    username: app_user
+# --- Fin
+
+# --- Del libro, 1.6.2
+# application.yml — uso del starter
+mi-servicio:
+  url: https://api.ejemplo.com
+  timeout: 5000
+# --- Fin
+
+# Para consultar /api/actuator/conditions (apartado 1.5.2)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,conditions,beans

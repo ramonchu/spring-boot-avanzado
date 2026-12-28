@@ -1,0 +1,10 @@
+# Apartado 2.2.2: Configuración específica por perfil
+
+# application-prod.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/app
+    username: ${DB_USER}
+    password: ${DB_PASS}
+  jpa:
+    show-sql: false

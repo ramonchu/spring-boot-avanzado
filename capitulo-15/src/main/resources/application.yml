@@ -1,0 +1,7 @@
+# Añadido: sin servidor de correo, el adaptador solo deja un aviso en el log
+spring:
+  mail:
+    host: localhost
+    port: 1025
+pedidos:
+  avisos: pedidos@example.com

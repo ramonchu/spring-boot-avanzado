@@ -1,0 +1,35 @@
+# Apartado 12.4.3: Configuración del repositorio de metadatos
+# Apartado 12.6.4: Lanzamiento de jobs vía REST endpoint
+# Apartado 12.7.2: Integración con Actuator
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 12.4.3
+spring:
+  datasource:
+    url: jdbc:h2:mem:batchdb
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+# --- Fin
+---
+# --- Del libro, 12.6.4
+spring:
+  batch:
+    job:
+      enabled: false
+# --- Fin
+---
+# --- Del libro, 12.7.2
+# La observabilidad de Spring Batch 5 se
+# autoconfigura mediante Micrometer; no es
+# necesario declarar post-procesadores ni
+# beans adicionales. Basta con exponer las
+# métricas a través de Actuator:
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+# --- Fin

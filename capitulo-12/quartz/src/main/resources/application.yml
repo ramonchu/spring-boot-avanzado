@@ -1,0 +1,24 @@
+# Apartado 12.2.4: Quartz Scheduler como alternativa para entornos distribuidos
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 12.2.4
+spring:
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+    properties:
+      org.quartz.scheduler.instanceId: AUTO
+      org.quartz.jobStore.isClustered: true
+      org.quartz.jobStore.clusterCheckinInterval: 20000
+      org.quartz.jobStore.driverDelegateClass: "org\
+        .quartz.impl.jdbcjobstore\
+        .PostgreSQLDelegate"
+# --- Fin
+---
+# La base de datos con las tablas de Quartz ya creadas (tables_postgres.sql)
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quartz
+    username: ${DB_USER:quartz}
+    password: ${DB_PASSWORD:quartz}

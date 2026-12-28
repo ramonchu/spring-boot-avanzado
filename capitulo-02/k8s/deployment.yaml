@@ -1,0 +1,33 @@
+# Apartado 2.3: Configuración en entornos cloud-native
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+spec:
+  selector:
+    matchLabels: { app: app }
+  template:
+    metadata:
+      labels: { app: app }
+    spec:
+      containers:
+        - name: app
+          image: app:1.0.0
+          # --- Del libro, 2.3
+          # deployment.yaml (Kubernetes)
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: db.url
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: db.password
+          # --- Fin

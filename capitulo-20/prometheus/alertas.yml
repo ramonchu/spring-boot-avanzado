@@ -1,0 +1,37 @@
+# Apartado 20.10.1: SLIs, SLOs y error budgets
+
+# Reglas de alerting Prometheus
+groups:
+  - name: pedidos-slo
+    rules:
+      - alert: LatenciaP99Alta
+        expr: |
+          histogram_quantile(0.99,
+            sum(rate(
+              http_server_requests_seconds_bucket
+              [5m])) by (le))
+          > 0.2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Latencia p99 supera 200ms
+          description: >-
+            El SLO de latencia está en riesgo.
+            Valor actual: {{ $value }}s
+
+      - alert: TasaErrorAlta
+        expr: |
+          sum(rate(
+            http_server_requests_seconds_count
+            {status=~"5.."}[5m]))
+          / sum(rate(
+            http_server_requests_seconds_count
+            [5m])) > 0.001
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: >-
+            Tasa de error supera 0.1%

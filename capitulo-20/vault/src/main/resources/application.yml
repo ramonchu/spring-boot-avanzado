@@ -1,0 +1,21 @@
+# Apartado 20.5.2: HashiCorp Vault: gestión centralizada de secretos
+
+# application.yml
+spring:
+  config:
+    import: "vault://"
+  cloud:
+    vault:
+      host: vault.empresa.internal
+      port: 8200
+      scheme: https
+      authentication: KUBERNETES
+      kubernetes:
+        role: pedidos-service
+      kv:
+        enabled: true
+        default-context: pedidos-service
+      database:
+        enabled: true
+        role: pedidos-app
+        backend: database

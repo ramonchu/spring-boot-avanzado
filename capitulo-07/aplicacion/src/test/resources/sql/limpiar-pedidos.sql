@@ -1,0 +1,2 @@
+-- Añadido
+DELETE FROM pedidos;

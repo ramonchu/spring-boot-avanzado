@@ -1,0 +1,9 @@
+# Apartado 6.5.1: Resource Server con JWT
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://auth.miempresa.com
+          audiences: api-productos  # validación de audiencia

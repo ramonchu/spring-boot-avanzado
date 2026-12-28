@@ -1,0 +1,33 @@
+# Apartado 14.3.2: Secrets y configuración externa
+# Apartado 14.5.2: Health probes en Kubernetes: liveness, readiness y startup
+# Apartado 14.5.3: Zero-downtime deployments y graceful shutdown
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 14.3.2
+spring:
+  config:
+    import:
+      - optional:file:./config/
+      - optional:file:/etc/myapp/secrets.yml
+# --- Fin
+---
+# --- Del libro, 14.5.2
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db,redis
+# --- Fin
+---
+# --- Del libro, 14.5.3
+server:
+  shutdown: graceful
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+# --- Fin

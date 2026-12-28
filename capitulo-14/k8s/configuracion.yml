@@ -1,0 +1,18 @@
+# Apartado 14.5.2: Health probes en Kubernetes: liveness, readiness y startup
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: myapp-config
+data:
+  SPRING_PROFILES_ACTIVE: prod
+  DB_URL: jdbc:postgresql://db:5432/app
+  DB_USER: app
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: myapp-secrets
+type: Opaque
+stringData:
+  DB_PASS: s3cret

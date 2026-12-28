@@ -1,0 +1,37 @@
+# Apartado 19.6.1: Reintentos, timeouts y fallbacks
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 19.6.1
+resilience4j:
+  retry:
+    instances:
+      inventario:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        enable-randomized-wait: true
+        randomized-wait-factor: 0.3
+        retry-exceptions:
+          - java.io.IOException
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+        ignore-exceptions:
+          - com.empresa.PedidoNoEncontrado
+# --- Fin
+---
+# Sin Eureka: las direcciones de cada servicio, en una lista fija
+server:
+  port: 8081
+spring:
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            pedidos-service:
+              - uri: http://localhost:8080
+            inventario-service:
+              - uri: http://localhost:8082
+            pagos-service:
+              - uri: http://localhost:8083

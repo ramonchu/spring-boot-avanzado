@@ -1,0 +1,4 @@
+# Añadido: el perfil h2, que forma parte del grupo dev
+spring:
+  datasource:
+    url: jdbc:h2:mem:app

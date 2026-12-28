@@ -1,0 +1,35 @@
+# Apartado 20.4.3: ConfigMaps, Secrets y health probes
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-service
+# --- Del libro, 20.4.3
+# Parche al Deployment para usar
+# las probes de Spring Actuator
+spec:
+  template:
+    spec:
+      containers:
+        - name: pedidos-service
+          envFrom:
+            - configMapRef:
+                name: pedidos-config
+            - secretRef:
+                name: pedidos-secrets
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 3
+# --- Fin

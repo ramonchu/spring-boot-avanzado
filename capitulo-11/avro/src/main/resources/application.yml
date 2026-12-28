@@ -1,0 +1,24 @@
+# Apartado 11.5.2: Avro y Schema Registry
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 11.5.2
+spring:
+  kafka:
+    properties:
+      schema.registry.url: >-
+        http://localhost:8081
+    producer:
+      value-serializer: "io.confluent.kafka\
+        .serializers\
+        .KafkaAvroSerializer"
+# --- Fin
+---
+# El consumidor, con el mismo registro de esquemas
+spring:
+  kafka:
+    properties:
+      specific.avro.reader: true
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer

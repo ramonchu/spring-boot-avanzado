@@ -1,0 +1,9 @@
+# Añadido: crea las tablas también en el PostgreSQL de Testcontainers
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: false
+# Dirección del servicio de clientes; los tests la cambian por la de WireMock
+clientes:
+  url: http://localhost:8081

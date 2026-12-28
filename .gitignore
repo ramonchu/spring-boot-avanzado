@@ -1,0 +1,12 @@
+target/
+node_modules/
+# Node que descarga el capítulo 10 para compilar el frontend
+capitulo-10/frontend/node/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# El frontend del capítulo 10 se compila aquí
+capitulo-10/src/main/resources/static/
+# El cliente de TypeScript que genera el capítulo 9
+/frontend/

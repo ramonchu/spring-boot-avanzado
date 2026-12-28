@@ -1,0 +1,5 @@
+# Añadido: el servicio del que se leen los productos (el módulo catalogo)
+catalogo:
+  url: http://localhost:8080/products
+server:
+  port: 8081

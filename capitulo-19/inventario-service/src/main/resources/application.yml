@@ -1,0 +1,6 @@
+# Añadido: REST en el 8082 y gRPC en el 9090
+server:
+  port: 8082
+grpc:
+  server:
+    port: 9090

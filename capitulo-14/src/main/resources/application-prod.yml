@@ -1,0 +1,15 @@
+# Apartado 14.3.1: Perfiles y variables de entorno
+
+# application-prod.yml
+server:
+  shutdown: graceful
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    hibernate:
+      ddl-auto: validate

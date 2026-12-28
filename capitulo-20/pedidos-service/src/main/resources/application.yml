@@ -1,0 +1,70 @@
+# Apartado 20.4.3: ConfigMaps, Secrets y health probes
+# Apartado 20.9.2: Gestión de logs en un entorno multi-servicio
+# Apartado 20.9.3: Trazas distribuidas con Micrometer Tracing
+# Apartado 20.10.1: SLIs, SLOs y error budgets
+# Añadido: lo que queda fuera de las marcas «Del libro»
+
+# --- Del libro, 20.4.3
+# application.yml
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+# --- Fin
+---
+# --- Del libro, 20.9.2
+# application.yml: logs estructurados
+# para facilitar la indexación
+logging:
+  structured:
+    format:
+      console: ecs  # Elastic Common Schema
+
+# El envío a Loki se configura en el agente
+# que recoge los logs del nodo (Grafana
+# Alloy), no en la aplicación
+# --- Fin
+---
+# --- Del libro, 20.9.3
+management:
+  tracing:
+    sampling:
+      probability: 1.0   # 100% en dev
+    # En prod: 0.1 (10%)
+  otlp:
+    tracing:
+      endpoint: "http://otel-collector:4318/\
+        v1/traces"
+# --- Fin
+---
+# --- Del libro, 20.10.1
+# application.yml
+# SLI: latencia p99 de la API
+# SLO: p99 < 200ms
+management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: >-
+          100ms,200ms,1s
+# --- Fin
+---
+spring:
+  application:
+    name: pedidos-service
+  jpa:
+    open-in-view: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
