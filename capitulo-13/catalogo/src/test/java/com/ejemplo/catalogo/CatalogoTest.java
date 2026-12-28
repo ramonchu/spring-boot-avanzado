@@ -20,7 +20,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = "spring.datasource.hikari.pool-name=catalogo")
 @AutoConfigureObservability(tracing = false)
 class CatalogoTest {
 
@@ -104,6 +105,6 @@ class CatalogoTest {
         negocio.orderCreated();
         assertThat(http.getForObject("/actuator/prometheus", String.class)).contains(
             "business_orders_total 1.0", "cache_gets_total{cache=\"products\"", "name=\"products\",result=\"hit\"",
-            "hikaricp_connections_max{pool=\"HikariPool-1\"} 10.0");
+            "hikaricp_connections_max{pool=\"catalogo\"} 10.0");
     }
 }
